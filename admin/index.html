@@ -19174,16 +19174,18 @@
     // vaya a usar esa pestaña.
     let tarifasCache = {};
     let tarifasCargadas = false;
-    let tarifasCargando = false;
-    async function cargarTarifasCache(){
-      if(tarifasCargadas || tarifasCargando) return;
-      tarifasCargando = true;
-      try {
-        const lista = await apiGetConReintento('/api/listTarifasAdmin');
-        tarifasCache = Object.fromEntries(lista.map(t => [t.herramienta, Number(t.precio_hora)]));
-        tarifasCargadas = true;
-      } catch(e){ tarifasCache = {}; }
-      tarifasCargando = false;
+    let tarifasPromesa = null; // la carga en curso: quien llegue mientras tanto la ESPERA (antes salía con la caché vacía y el precio quedaba en blanco)
+    function cargarTarifasCache(){
+      if(tarifasCargadas) return Promise.resolve();
+      if(!tarifasPromesa) tarifasPromesa = (async () => {
+        try {
+          const lista = await apiGetConReintento('/api/listTarifasAdmin');
+          tarifasCache = Object.fromEntries(lista.map(t => [t.herramienta, Number(t.precio_hora)]));
+          tarifasCargadas = true;
+        } catch(e){ tarifasCache = {}; }
+        tarifasPromesa = null; // si falló, el siguiente intento vuelve a pedirlas
+      })();
+      return tarifasPromesa;
     }
 
     function defaultFechaVigencia(){

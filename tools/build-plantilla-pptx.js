@@ -5,7 +5,7 @@
 // Requiere jszip, pptxgenjs, sharp y (para validar) saxes: son herramientas de build, NO del sitio ni de la API.
 // Instálalas fuera del repo (npm install jszip pptxgenjs sharp saxes) y apunta NODE_PATH a esa carpeta node_modules.
 // Validación estructural: node tools/validar-pptx.js "<carpeta de salida>"  (no reemplaza abrirlo en PowerPoint).
-// La plantilla NO se guarda en el repo: vive en Dropbox\Brand Kit Copilot\0 Plantillas (se sube al Brand Kit de Copilot).
+// La plantilla NO se guarda en el repo: vive en Materiales\ia-aplicada\Brand Kit Copilot\0 Plantillas (se sube al Brand Kit de Copilot).
 //
 // Se arma el paquete OOXML a mano para tener un tema real (colores y fuentes), un patrón de diapositivas con
 // marcadores y diseños con un propósito cada uno, más una diapositiva de ejemplo por diseño con notas.

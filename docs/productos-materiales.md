@@ -131,6 +131,8 @@
 
 ## Materiales de curso — FUERA del repo (2026-10-10)
 
+> **Mudanza (2026-12-04): se dejó Dropbox.** Todo vive en OneDrive, en `3. Proyectos\1. alfredopina.ai\`: `1. Plataforma\alfredopina-ai` (este repo), `1. Plataforma\Respaldos`, `2. Marca Personal`, `3. Materiales` y `4. Estrategia`. Donde abajo (o en otros documentos de `docs/`) diga `Dropbox\…\Materiales`, `APCWEB_GIT` o `Brand Kit Copilot`, léase la ruta nueva (el Brand Kit quedó en `3. Materiales\ia-aplicada\`). **Por qué el repo dentro de OneDrive** y no aparte: la plataforma ya está casi terminada y se prefirió tener todo junto. Cuidados: carpeta en «Mantener siempre en este dispositivo», no editar desde dos PCs, subir a GitHub seguido y respaldo mensual en un solo archivo (`1. Plataforma\Respaldos\respaldar.ps1`, tarea de Windows «Respaldo alfredopina»).
+
 **Decisión de Alfredo:** ninguna presentación, manual, video ni entregable de curso va al repo (es público y todo lo del repo se publica en el sitio). Viven en `C:\Users\alfre\Dropbox\13. Marca\Materiales\` (hermana de `APCWEB_GIT`), organizada por herramienta → programa: `excel\`, `power-bi\`, `power-apps\`, `power-automate\`, `ia-aplicada\`, `ofimatica\` y dentro cada programa (p. ej. `ia-aplicada\copilot-oficina\`). Por qué así: se accede rápido al iniciar un curso y los constructores no dependen del repo. Se entregan por el código de descarga de Materiales (admin), no por el sitio público. Hay un `LEEME.md` en esa carpeta.
 
 - **Cada programa:** `fuente\` (curso.json, contenido.json, bibliografia.json, manual-img\) + entregables a la vista (presentacion.html, manual.html, manual.pdf, videos\).

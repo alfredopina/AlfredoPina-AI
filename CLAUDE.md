@@ -4,7 +4,7 @@ Este archivo se reinyecta en **cada** turno, así que se mantiene corto a propó
 
 ## Quién es Alfredo y qué es este sitio
 
-Alfredo Piña — Ingeniero Industrial, instructor/consultor de Excel, Power BI, Power Platform e IA, 15 años de experiencia, cientos de empresas capacitadas. `alfredopina.ai` centraliza y automatiza su negocio de capacitación: sitio público + backoffice/CRM completo en `/admin`. Repo público (`github.com/alfredopina/AlfredoPina-AI`): **sin cifras de ingresos ni datos de clientes**; presentaciones, manuales y videos viven en Dropbox, nunca en el repo.
+Alfredo Piña — Ingeniero Industrial, instructor/consultor de Excel, Power BI, Power Platform e IA, 15 años de experiencia, cientos de empresas capacitadas. `alfredopina.ai` centraliza y automatiza su negocio de capacitación: sitio público + backoffice/CRM completo en `/admin`. Repo público (`github.com/alfredopina/AlfredoPina-AI`): **sin cifras de ingresos ni datos de clientes**; presentaciones, manuales y videos viven en OneDrive (carpeta `3. Materiales`, fuera del repo), nunca en el repo.
 
 ## Misión y estado (2026-10-13)
 

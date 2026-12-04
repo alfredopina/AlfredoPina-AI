@@ -156,6 +156,27 @@ Sección **Presentaciones** en el sidebar, grupo PRODUCTOS, después de Material
 
 **Actualización 2026-10-12 — el panel Presentaciones ES el Centro de Presentaciones.** Dentro del panel hay un iframe a `admin/centro-presentaciones.html` (carga perezosa al entrar al panel): mismo Centro que en el equipo de Alfredo (buscador de programas y diapositivas, «Retomar», herramientas, cronómetro, bloc, checklist, QR, atajos), con los programas leídos en vivo de `listPresentacionesAdmin`. El archivo se GENERA desde `Materiales\_constructor` con `node build-inicio.js --sitio` (misma plantilla; solo código y marca, sin contenido de cursos) — si cambia el Centro local hay que regenerarlo y commitear. Cada presentación sube junto con un `.json` hermano (índice de diapositivas, tipo, clave, fecha de verificación) que el formulario arma al leer el HTML. «Abrir» baja el HTML y lo abre en pestaña nueva con `blob:`; el modo (`?clase`, `?general`) viaja inyectado como `window.__APQ`, y la clave de progreso/notas es el `<title>` de la presentación (así «Retomar» funciona entre el Centro y la presentación). Sin manual PDF ni videos en esta versión (solo el .html). Las presentaciones v1 (Copilot/Excel) traen el motor viejo: reconstruirlas antes de subirlas para que funcione el modo blob.
 
+## Producción de materiales: estándar y dinámica de creación (2026-10-19)
+
+*Nota recuperada el 2026-12-03 (había quedado sin commit). El «Estado» es una foto de su fecha; el estándar vigente es el de `Materiales\ESTANDAR_PRESENTACIONES.md`.*
+
+**Qué es.** Cada curso se construye desde un solo archivo de contenido (`fuente\contenido.json`) y de ahí salen la **presentación animada** (`presentacion.html`, se sube a Admin → Productos → Presentaciones) y el **manual imprimible** (`manual.html` y `manual.pdf`). Todo vive fuera del repo (Dropbox, `Materiales\<herramienta>\<Curso_ Nombre (N hr)>`); el constructor y el **estándar** (`Materiales\ESTANDAR_PRESENTACIONES.md`, v2) también. Este apartado solo deja en el repo el **porqué** y el estado, sin datos de clientes ni cifras.
+
+**Por qué una sola fuente.** Corregir un dato (un nombre de botón, una fuente de Microsoft) se hace una vez y se reconstruye todo; presentación y manual no se contradicen. Se pagó el costo de un generador propio (Node sin dependencias) a cambio de no mantener dos documentos por curso.
+
+**Reglas del estándar v2 que importan**
+- **Verificado o marcado:** cada dato técnico se contrasta con la documentación de Microsoft; la bibliografía solo lleva enlaces que abren (con fecha de verificación) y **nunca se inventa una URL**. Lo no confirmado queda como «POR VERIFICAR» en las notas del instructor.
+- **Capturas reales antes que dibujos:** las réplicas de pantalla de Teams (37 en este curso) se dibujan de capturas que aporta el instructor; sin captura se marcan «orientativa». Cada réplica lleva leyenda numerada.
+- **Estructura de tema:** frase, temario, desarrollo, **«Acuerdo del tema»** (flujo de pasos que lo resume, justo antes de la práctica), práctica, hoja de revisión y checkpoint de cinco objetivos. Marcador de paso en el encabezado.
+- **Diseño reconocible:** ejercicio y práctica tienen su propio diseño; nada se comunica solo con color (deuteranomalía del autor).
+- **Dos salidas, una sola fuente:** el manual del curso de Teams se entrega **compacto** (dos diapositivas por hoja, sin dinámicas de apertura ni checkpoints, prácticas a hoja completa).
+
+**Dinámica de trabajo (instructor + Claude).** Auditar el tema contra el estándar → proponer en texto (núcleo u opcional) y decidir → el instructor manda capturas de su Teams → verificar en Microsoft → construir → revisar en pantalla (se mide que ninguna diapositiva se desborde) → iterar → documentar en la bitácora del estándar, con respaldos del contenido antes de cambios grandes. Lo que el instructor hace a mano: subir `presentacion.html` al admin y confirmar en su Teams lo marcado «por verificar».
+
+**Estado (2026-10-19), curso MSFT Teams Colaborativo (10 hr, dos sesiones de 5 hr).** Presentación de 157 diapositivas y manual de ~80 páginas. Temas 1, 2 y 3 en estándar v2 (el 3, «Reuniones, calendario y llamadas», se amplió con capturas reales). Tema 4 (archivos) con contenido completo y **sin su acuerdo**; temas 5 y 6 **por rehacer** con el mismo método. Aprendizaje de tiempos: con este nivel de detalle la sesión 1 (temas 1 a 3) excede 5 h; el instructor ajusta en clase y puede marcar diapositivas opcionales.
+
+**Aportes reutilizables.** Tipos nuevos de diapositiva para dinámicas de grupo (`dinamica`, `tarjetasAccion`, `guia`), diseño estándar de ejercicio, manual compacto con réplicas legibles y la regla «Acuerdo del tema», aplicables a los cursos de Excel y Power BI.
+
 ## Héroes con identidad propia — empezando por Power BI (2026-10-24)
 
 **Por qué:** los seis héroes eran la misma plantilla (etiqueta + "Aprende X como un Máster" + 3 chips + 2 botones); al ver uno ya no sorprendían los demás, y los dos botones iguales decían "haz clic", no "baja". Alfredo pidió que cada herramienta tenga un héroe animado y distinto que invite a hacer scroll de forma natural. Se prueba primero en Power BI; si le late, se replica.
